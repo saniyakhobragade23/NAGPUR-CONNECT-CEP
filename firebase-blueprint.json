@@ -1,0 +1,694 @@
+{
+  "entities": {
+    "Listing": {
+      "title": "Listing",
+      "description": "A local Nagpur place, food spot, educational institution, or healthcare facility.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Display name of the listing."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["places", "food", "education", "healthcare"],
+          "description": "Primary explore category."
+        },
+        "subcategory": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Specific sub-classification such as Heritage Landmark or Multi-Specialty Hospital."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000,
+          "description": "Detailed overview of the listing."
+        },
+        "address": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 200,
+          "description": "Street address in Nagpur."
+        },
+        "area": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Nagpur neighborhood or locality."
+        },
+        "contact": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Phone number or public helpline."
+        },
+        "timings": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Operating hours."
+        },
+        "highlights": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Concise practical notes separated by middots."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 65000,
+          "description": "Local image path or compact image data URL."
+        },
+        "dataSource": {
+          "type": "string",
+          "enum": ["sample", "verified"],
+          "description": "Distinguishes demonstration sample data from admin-verified entries."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the listing appears in featured sections."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the creator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "subcategory",
+        "description",
+        "address",
+        "area",
+        "contact",
+        "timings",
+        "highlights",
+        "imageUrl",
+        "dataSource",
+        "featured",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ServiceProvider": {
+      "title": "ServiceProvider",
+      "description": "A local Nagpur service provider such as electrician, plumber, mechanic, tutor, beautician, or home repair technician.",
+      "type": "object",
+      "properties": {
+        "providerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Provider or business name."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Electrician", "Plumber", "Mechanic", "Tutor", "Beautician", "Home Repair", "Other"],
+          "description": "Service trade category."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 150,
+          "description": "Service coverage area in Nagpur."
+        },
+        "contact": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 80,
+          "description": "Contact phone or booking number."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 800,
+          "description": "Summary of services offered."
+        },
+        "experience": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Years of field experience or credentials."
+        },
+        "availability": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Service availability schedule."
+        },
+        "dataSource": {
+          "type": "string",
+          "enum": ["sample", "verified"],
+          "description": "Distinguishes sample entries from admin-verified service providers."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the creator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "providerName",
+        "category",
+        "location",
+        "contact",
+        "description",
+        "experience",
+        "availability",
+        "dataSource",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CommunityEvent": {
+      "title": "CommunityEvent",
+      "description": "A Nagpur community or college event requiring admin approval before public listing.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Event name."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Workshop", "College Festival", "Exhibition", "Competition", "Cultural", "Community"],
+          "description": "Event category."
+        },
+        "date": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40,
+          "description": "Event date in ISO or human-readable format."
+        },
+        "time": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Event start/end time."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Venue address in Nagpur."
+        },
+        "organizer": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Organizing college, group, or institution."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000,
+          "description": "Full event summary."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 65000,
+          "description": "Event cover image path or compact uploaded image data URL."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"],
+          "description": "Moderation state controlled by administrators."
+        },
+        "dataSource": {
+          "type": "string",
+          "enum": ["sample", "verified", "community"],
+          "description": "Origin classification of the event record."
+        },
+        "submittedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the submitting user."
+        },
+        "reviewNote": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional moderation feedback from an administrator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server submission timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "date",
+        "time",
+        "location",
+        "organizer",
+        "description",
+        "imageUrl",
+        "status",
+        "dataSource",
+        "submittedBy",
+        "reviewNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JobOpportunity": {
+      "title": "JobOpportunity",
+      "description": "Local Nagpur part-time job, internship, workshop, competition, or volunteering opportunity.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Role or opportunity title."
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Hiring company or host institution."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Part-time", "Internship", "Workshop", "Competition", "Volunteering"],
+          "description": "Opportunity type."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Work location in Nagpur or hybrid note."
+        },
+        "stipendOrReward": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Compensation, stipend, or certificate details."
+        },
+        "deadline": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Application deadline."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000,
+          "description": "Role responsibilities and eligibility."
+        },
+        "applyContact": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 150,
+          "description": "Application email, phone, or instructions."
+        },
+        "dataSource": {
+          "type": "string",
+          "enum": ["sample", "verified"],
+          "description": "Distinguishes sample listings from admin-verified opportunities."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the creator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "organization",
+        "category",
+        "location",
+        "stipendOrReward",
+        "deadline",
+        "description",
+        "applyContact",
+        "dataSource",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Contact form or community feedback submission stored privately for admin review.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Sender full name."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120,
+          "description": "Sender contact email."
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Inquiry subject."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500,
+          "description": "Message body."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["unread", "reviewed"],
+          "description": "Admin review status."
+        },
+        "submittedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the submitting user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server submission timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "subject",
+        "message",
+        "status",
+        "submittedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized Nagpur Connect administrator account record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120,
+          "description": "Admin email address."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Admin display name."
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the bootstrapped admin who granted access."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["email", "displayName", "addedBy", "createdAt"]
+    },
+    "SeedMeta": {
+      "title": "SeedMeta",
+      "description": "Sentinel record preventing duplicate sample data seeding.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean",
+          "description": "True when initial Nagpur sample dataset has been populated."
+        },
+        "seededBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of admin who seeded the data."
+        },
+        "seededAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of seeding."
+        }
+      },
+      "required": ["seeded", "seededBy", "seededAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered Nagpur Connect user profile storing contact details for appointment bookings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication UID."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "User full name."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120,
+          "description": "User email address."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "User contact phone number."
+        },
+        "area": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "User Nagpur locality."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Account creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Profile update server timestamp."
+        }
+      },
+      "required": ["uid", "fullName", "email", "phone", "area", "createdAt", "updatedAt"]
+    },
+    "AppointmentBooking": {
+      "title": "AppointmentBooking",
+      "description": "Scheduled appointment booking for a Nagpur local service provider or healthcare facility.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the user who booked the appointment."
+        },
+        "userName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Name of the person booking."
+        },
+        "userEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120,
+          "description": "Email of the person booking."
+        },
+        "userPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30,
+          "description": "Contact phone for the appointment."
+        },
+        "targetType": {
+          "type": "string",
+          "enum": ["service", "healthcare"],
+          "description": "Whether booking is for a local service or healthcare listing."
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID of the service provider or healthcare listing."
+        },
+        "targetName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Display name of the booked provider or facility."
+        },
+        "targetCategory": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Trade or healthcare category."
+        },
+        "targetLocation": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200,
+          "description": "Nagpur address or coverage area."
+        },
+        "appointmentDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40,
+          "description": "Scheduled date."
+        },
+        "timeSlot": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Preferred time slot."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional issue or visit notes."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "cancelled"],
+          "description": "Booking lifecycle status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "userName",
+        "userEmail",
+        "userPhone",
+        "targetType",
+        "targetId",
+        "targetName",
+        "targetCategory",
+        "targetLocation",
+        "appointmentDate",
+        "timeSlot",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/listings/{listingId}": {
+      "schema": { "$ref": "#/entities/Listing" },
+      "description": "Publicly browsable Nagpur listings for places, food, education, and healthcare; managed by admins."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceProvider" },
+      "description": "Publicly browsable Nagpur local service providers; managed by admins."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/CommunityEvent" },
+      "description": "Community events with moderation workflow; public reads approved events, verified users submit pending events, admins moderate."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/JobOpportunity" },
+      "description": "Publicly browsable Nagpur jobs, internships, workshops, competitions, and volunteering; managed by admins."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Private contact/user submissions readable only by the submitter and administrators."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles storing name, email, phone, and Nagpur area."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/AppointmentBooking" },
+      "description": "Appointment bookings scoped to their owner user and administrators."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Administrator registry for RBAC authorization."
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "#/entities/SeedMeta" },
+      "description": "System sentinel metadata for one-time sample data initialization."
+    }
+  }
+}

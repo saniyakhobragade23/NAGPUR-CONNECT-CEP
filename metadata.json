@@ -1,0 +1,6 @@
+{
+  "name": "NAGPUR CONNECT",
+  "description": "One Platform. Local Information. Stronger Community Connections. Discover places, food, education, healthcare, local services, jobs, and community events across Nagpur, Maharashtra.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
